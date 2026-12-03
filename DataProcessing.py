@@ -1,6 +1,6 @@
 import json
 
-
+#processes raw data and then saves it into cleaned .json files with all the needed information.
 for i in range(97, 115):
 
     if i < 100:
@@ -26,7 +26,7 @@ for i in range(97, 115):
     skipped_speeches = 0
 
     with open(speech_path, "r") as speech_file, open(cleaned_path, "a") as cleaned_file:
-        next(speech_file)
+        next(speech_file) #skip first line, as it contains only headers
         counter = 0
         try:
             for speech in speech_file:

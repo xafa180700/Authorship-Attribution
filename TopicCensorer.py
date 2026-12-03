@@ -4,13 +4,13 @@ import re
 import time
 import multiprocessing
 
-
+#looks for all words in censor_list in a string and then replaces those with TOPICWORD
 def text_censorer(text, censor_list):
     for word in censor_list:
-        text = re.sub(FR"\b({word})(?=\W)", 'TOPICWORD', text)
+        text = re.sub(FR"\b({word})(?=\W)", 'TOPICWORD', text)#regex pattern makes sure that it only catches the words if its not a subword.
     return text
 
-
+#counts all tokens, then removes the stopwords and then saves the remaining tokens plus how often they occur, sorted by how often they occur.
 def count():
     from nltk.corpus import stopwords
     stopwords = set(stopwords.words('english'))
@@ -39,7 +39,7 @@ def count():
         sorted_word_count = sorted(word_count.items(), key=lambda x: x[1], reverse=True)
         file.write(json.dumps(sorted_word_count))
 
-
+#reads the cleaned files, then censors each text in them, then saves the censored version in a new file.
 def censor_files(start_file_num, end_file_num):
     topic_words = []
     with open("TopicWords.txt", "r") as file:
@@ -61,18 +61,19 @@ def censor_files(start_file_num, end_file_num):
             censored_path = "data/censored/" + str(i) + "_speeches_party_map.json"
         with open(cleaned_path, "r") as file:
             data = json.load(file)
-            s = time.time()
-            for speech in data:
-                text = speech["text"]
-                censored_text = text_censorer(text, topic_words)
-                speech["text"] = censored_text
-            e = time.time()
-            print(f"censored file {i} in {(e - s) / 60} minutes")
+        s = time.time()
+        for speech in data:
+            text = speech["text"]
+            censored_text = text_censorer(text, topic_words)
+            speech["text"] = censored_text
+        e = time.time()
+        print(f"censored file {i} in {(e - s) / 60} minutes")
         with open(censored_path, "w") as file:
             json.dump(data, file, indent=4)
 
 
 # needs about 3-ish GB of RAM
+#multiprocessing is used, since otherwise it takes very long to censor all the files.
 def multi_process_censorer():
     p1 = multiprocessing.Process(target=censor_files, args=(97, 99))
     p2 = multiprocessing.Process(target=censor_files, args=(100, 102))
