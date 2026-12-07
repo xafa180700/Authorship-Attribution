@@ -15,7 +15,7 @@ def n_gram_maker(text, n):
         n_gram_list.append(n_gram)
     return n_gram_list
 
-
+# splits data set into training and test data, storing the IDs into two files.
 def split_training_test():
     id_list = []
     for i in range(97, 115):
