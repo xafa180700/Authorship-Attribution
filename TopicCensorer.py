@@ -100,9 +100,9 @@ def multi_process_censorer():
 
 if __name__ == '__main__':
     start_time = time.time()
-    multi_process_censorer()
+    #multi_process_censorer()
     censored_time = time.time()
-    print(f"censored topic words in {(censored_time - start_time) / 60} minutes")
+    #print(f"censored topic words in {(censored_time - start_time) / 60} minutes")
     count()
     end_time = time.time()
     print(f"counted in {(end_time - censored_time) / 60} minutes")

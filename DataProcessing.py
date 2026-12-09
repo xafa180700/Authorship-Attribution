@@ -4,12 +4,12 @@ import json
 for i in range(97, 115):
 
     if i < 100:
-        speaker_path = "data/raw/hein-daily/0" + str(i) + "_SpeakerMap.txt"
-        speech_path = "data/raw/hein-daily/speeches_0" + str(i) + ".txt"
+        speaker_path = "data/raw/0" + str(i) + "_SpeakerMap.txt"
+        speech_path = "data/raw/speeches_0" + str(i) + ".txt"
         cleaned_path = "data/cleaned/0" + str(i) + "_speeches_party_map.json"
     else:
-        speaker_path = "data/raw/hein-daily/" + str(i) + "_SpeakerMap.txt"
-        speech_path = "data/raw/hein-daily/speeches_" + str(i) + ".txt"
+        speaker_path = "data/raw/" + str(i) + "_SpeakerMap.txt"
+        speech_path = "data/raw/speeches_" + str(i) + ".txt"
         cleaned_path = "data/cleaned/" + str(i) + "_speeches_party_map.json"
 
     speech_party_map = {}

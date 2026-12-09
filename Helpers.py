@@ -31,12 +31,12 @@ def split_training_test():
     training_list, testing_list = train_test_split(id_list, test_size=0.2)
     print("size of training data: " + str(len(training_list)) + ", size of testing data: " + str(len(testing_list)))
     with open("training_ids.txt", "w") as file:
-        for id in training_list:
-            file.write(id + "\n")
+        for id_num in training_list:
+            file.write(id_num + "\n")
 
     with open("testing_ids.txt", "w") as file:
-        for id in testing_list:
-            file.write(id + "\n")
+        for id_num in testing_list:
+            file.write(id_num + "\n")
 
 
 # counts tokens by party and saves them into files and also calculates some basic stats.
@@ -47,6 +47,7 @@ def word_count_party(start_file_num, end_file_num):
     speech_count_demo = 0
     speech_count_rep = 0
     for i in range(start_file_num, end_file_num + 1):
+        print("counting: " + str(i))
         if i < 100:
             cleaned_path = "data/cleaned/0" + str(i) + "_speeches_party_map.json"
         else:
@@ -59,22 +60,21 @@ def word_count_party(start_file_num, end_file_num):
                 elif speech["speaker_party"] == "D":
                     speech_count_demo += 1
                 tokens = word_tokenize(speech["text"].lower())
-                if token in word_count_all:
-                    word_count_all[token] += 1
-                else:
-                    word_count_all[token] = 1
-                if speech["speaker_party"] == "R":
-                    for token in tokens:
-                        if token in word_count_rep:
-                            word_count_rep[token] += 1
-                        else:
-                            word_count_rep[token] = 1
-                elif speech["speaker_party"] == "D":
-                    for token in tokens:
-                        if token in word_count_demo:
-                            word_count_demo[token] += 1
-                        else:
-                            word_count_demo[token] = 1
+                for token in tokens:
+                    if token in word_count_all:
+                        word_count_all[token] += 1
+                    else:
+                        word_count_all[token] = 1
+                    if speech["speaker_party"] == "R":
+                            if token in word_count_rep:
+                                word_count_rep[token] += 1
+                            else:
+                                word_count_rep[token] = 1
+                    elif speech["speaker_party"] == "D":
+                            if token in word_count_demo:
+                                word_count_demo[token] += 1
+                            else:
+                                word_count_demo[token] = 1
     # sums up the total token counts
     total_tokens_demo = sum(word_count_demo.values())
     total_tokens_rep = sum(word_count_rep.values())
@@ -84,14 +84,14 @@ def word_count_party(start_file_num, end_file_num):
     percent_tokens_demo = total_tokens_demo / total_tokens * 100
 
     with open("wordCountDemo.txt", "a") as demo_file:
-        demo_file.write("total amount of tokens: of democrats" + str(total_tokens_demo) + "\n")
+        demo_file.write("total amount of tokens of democrats: " + str(total_tokens_demo) + "\n")
         demo_file.write("percentage of total tokens: " + str(percent_tokens_demo) + "\n")
         sorted_word_count = sorted(word_count_demo.items(), key=lambda x: x[1], reverse=True)
         demo_file.write(json.dumps(sorted_word_count))
 
     with open("wordCountRep.txt", "a") as rep_file:
-        demo_file.write("total amount of tokens of republicans: " + str(total_tokens_rep) + "\n")
-        demo_file.write("percentage of total tokens: " + str(percent_tokens_rep) + "\n")
+        rep_file.write("total amount of tokens of republicans: " + str(total_tokens_rep) + "\n")
+        rep_file.write("percentage of total tokens: " + str(percent_tokens_rep) + "\n")
         sorted_word_count = sorted(word_count_rep.items(), key=lambda x: x[1], reverse=True)
         rep_file.write(json.dumps(sorted_word_count))
 
@@ -111,3 +111,4 @@ def word_count_party(start_file_num, end_file_num):
 
 if __name__ == '__main__':
     word_count_party(97, 114)
+    split_training_test()
