@@ -23,7 +23,7 @@ OUTPUT_DIR = "output"
 
 os.makedirs(OUTPUT_DIR, exist_ok=True)
 
-SEED = 42
+#SEED = 42
 
 # Vocabulary limits
 MAX_WORD_FEATURES = 300_000
@@ -33,7 +33,7 @@ MIN_DF = 10
 
 # Training
 BATCH_SIZE = 8192
-EPOCHS = 1  # TODO maybe increase this
+EPOCHS = 4  # TODO maybe increase this
 LEARNING_RATE = 0.05
 WEIGHT_DECAY = 1e-4
 
@@ -41,12 +41,12 @@ DEVICE = torch.device(
     "cuda" if torch.cuda.is_available() else "cpu"
 )
 
-random.seed(SEED)
-np.random.seed(SEED)
-torch.manual_seed(SEED)
+#random.seed(SEED)
+#np.random.seed(SEED)
+#torch.manual_seed(SEED)
 
-if torch.cuda.is_available():
-    torch.cuda.manual_seed_all(SEED)
+#if torch.cuda.is_available():
+#    torch.cuda.manual_seed_all(SEED)
 
 print("Using device:", DEVICE)
 
@@ -114,7 +114,7 @@ indices = np.arange(len(texts))
 train_idx, test_idx = train_test_split(
     indices,
     test_size=0.05,
-    train_size=0.2,  # TODO maybe increase this to train on more data
+    train_size=0.3,  # TODO maybe increase this to train on more data
     random_state=SEED,
     stratify=labels
 )

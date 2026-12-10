@@ -118,3 +118,8 @@ american
 america
 americans
 army
+republican
+republicans
+democrats
+democrat
+democratic

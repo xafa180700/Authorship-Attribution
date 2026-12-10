@@ -7,7 +7,7 @@ import multiprocessing
 #looks for all words in censor_list in a string and then replaces those with TOPICWORD
 def text_censorer(text, censor_list):
     for word in censor_list:
-        text = re.sub(FR"\b({word})(?=\W)", 'TOPICWORD', text)#regex pattern makes sure that it only catches the words if its not a subword.
+        text = re.sub(FR"\b({word})(?=\W)", 'TOPICWORD', text, flags=re.IGNORECASE)#regex pattern makes sure that it only catches the words if its not a subword.
     return text
 
 #counts all tokens, then removes the stopwords and then saves the remaining tokens plus how often they occur, sorted by how often they occur.
@@ -100,10 +100,10 @@ def multi_process_censorer():
 
 if __name__ == '__main__':
     start_time = time.time()
-    #multi_process_censorer()
+    multi_process_censorer()
     censored_time = time.time()
-    #print(f"censored topic words in {(censored_time - start_time) / 60} minutes")
-    count()
-    end_time = time.time()
-    print(f"counted in {(end_time - censored_time) / 60} minutes")
-    print(f"total run time: {(end_time - start_time) / 60} minutes")
+    print(f"censored topic words in {(censored_time - start_time) / 60} minutes")
+    #count()
+    #end_time = time.time()
+    #print(f"counted in {(end_time - censored_time) / 60} minutes")
+    #print(f"total run time: {(end_time - start_time) / 60} minutes")
