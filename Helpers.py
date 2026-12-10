@@ -1,43 +1,5 @@
 from nltk.tokenize import word_tokenize
 import json
-from sklearn.model_selection import train_test_split
-
-
-# turns string into n-gram
-def n_gram_maker(text, n):
-    words = word_tokenize(text)
-    n_gram_list = []
-    for i in range(len(words)):
-        n_gram = []
-        for j in range(i, i + n):
-            if j < len(words):
-                n_gram.append(words[j])
-        n_gram_list.append(n_gram)
-    return n_gram_list
-
-# splits data set into training and test data, storing the IDs into two files.
-def split_training_test():
-    id_list = []
-    for i in range(97, 115):
-        if i < 100:
-            censored_path = "data/censored/0" + str(i) + "_speeches_party_map.json"
-        else:
-            censored_path = "data/censored/" + str(i) + "_speeches_party_map.json"
-
-        with open(censored_path, "r") as file:
-            data = json.load(file)
-        for speech in data:
-            id_list.append(speech["speech_ID"])
-    training_list, testing_list = train_test_split(id_list, test_size=0.2)
-    print("size of training data: " + str(len(training_list)) + ", size of testing data: " + str(len(testing_list)))
-    with open("training_ids.txt", "w") as file:
-        for id in training_list:
-            file.write(id + "\n")
-
-    with open("testing_ids.txt", "w") as file:
-        for id in testing_list:
-            file.write(id + "\n")
-
 
 # counts tokens by party and saves them into files and also calculates some basic stats.
 def word_count_party(start_file_num, end_file_num):
