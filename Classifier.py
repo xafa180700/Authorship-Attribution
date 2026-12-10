@@ -88,9 +88,6 @@ def load_json_files(directory):
             if party is None:
                 continue
 
-            if party != ("R" or "D"):
-                continue
-
             party = party_mapping.get(
                 str(party).strip().lower()
             )
