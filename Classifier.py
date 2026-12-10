@@ -88,6 +88,9 @@ def load_json_files(directory):
             if party is None:
                 continue
 
+            if party != ("R" or "D"):
+                continue
+
             party = party_mapping.get(
                 str(party).strip().lower()
             )
@@ -113,7 +116,7 @@ indices = np.arange(len(texts))
 
 train_idx, test_idx = train_test_split(
     indices,
-    test_size=0.1,
+    test_size=0.05,
     train_size=0.2,  # TODO maybe increase this to train on more data
     random_state=SEED,
     stratify=labels
